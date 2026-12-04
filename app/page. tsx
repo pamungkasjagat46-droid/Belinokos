@@ -1,0 +1,26 @@
+import Link from "next/link";
+
+export default function Home() {
+  const kosList = [
+    { nama: "Kost Putri Melati", harga: "Rp 750rb / bln", lokasi: "Tamansari, Banyuwangi", fasilitas: "Kamar Mandi Dalam • WiFi • Kasur" },
+    { nama: "Kost Putra Bintang", harga: "Rp 650rb / bln", lokasi: "Dekat Kampus", fasilitas: "WiFi • Parkir Luas • Dapur Bersama" },
+    { nama: "Kost Campur Sejahtera", harga: "Rp 900rb / bln", lokasi: "Pusat Kota", fasilitas: "AC • Kamar Mandi Dalam • WiFi" },
+  ];
+  return (
+    <main style={{ fontFamily: "sans-serif", maxWidth: 900, margin: "0 auto", padding: 20 }}>
+      <h1 style={{ fontSize: 32, fontWeight: 800 }}>Belinokos 🏠</h1>
+      <p>Cari kost di Banyuwangi, gampang & tanpa ribet.</p>
+      <div style={{ display: "grid", gap: 16, marginTop: 24 }}>
+        {kosList.map((k) => (
+          <div key={k.nama} style={{ border: "1px solid #ddd", borderRadius: 12, padding: 16 }}>
+            <h2>{k.nama}</h2>
+            <p style={{ fontWeight: 700, color: "#16a34a" }}>{k.harga}</p>
+            <p>{k.lokasi}</p>
+            <p style={{ color: "#555" }}>{k.fasilitas}</p>
+            <Link href="https://wa.me/6281234567890" style={{ display: "inline-block", marginTop: 10, background: "#16a34a", color: "white", padding: "10px 16px", borderRadius: 8, textDecoration: "none" }}>Chat WhatsApp</Link>
+          </div>
+        ))}
+      </div>
+    </main>
+  );
+}
