@@ -49,7 +49,7 @@ export async function POST(req: Request) {
       await tx.balanceMutation.create({
         data: {
           userId: user.id,
-          type: 'ORDER',
+          type: 'order',
           amount: -price,
           balanceAfter: updatedUser.balance,
           note: `Order ${service.name} - ${service.country_code}`
