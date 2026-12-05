@@ -6,7 +6,7 @@ export async function POST(_req: Request, { params }: { params: Promise<{ id: st
     const { id } = await params
     const order = await prisma.order.update({
       where: { id },
-      data: { status: "CANCELLED" },
+      data: { status: "cancelled" },
     })
     return NextResponse.json({ success: true, order })
   } catch (e: any) {
