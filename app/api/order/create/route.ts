@@ -11,7 +11,7 @@ export async function POST(req: Request) {
         country,
         service,
         duration: duration || "20min",
-        status: "WAITING_OTP",
+        status: "waiting",
         price: 5000,
       },
     })
