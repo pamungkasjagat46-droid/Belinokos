@@ -9,7 +9,6 @@ export async function POST(req: Request) {
     const order = await prisma.order.create({
       data: {
         service,
-        duration: duration || "20min",
         status: "waiting",
         price: 5000,
       },
