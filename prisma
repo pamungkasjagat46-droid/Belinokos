@@ -1,0 +1,118 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum DepositStatus {
+  pending
+  paid
+  expired
+  failed
+}
+
+enum OrderStatus {
+  waiting
+  success
+  refunded
+  cancelled
+  expired
+}
+
+enum MutationType {
+  deposit
+  order
+  refund
+  adjust
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String
+  name      String?
+  role      Role     @default(USER)
+  balance   Int      @default(0)
+  isBanned  Boolean  @default(false)
+  createdAt DateTime @default(now())
+  deposits  Deposit[]
+  orders    Order[]
+  mutations BalanceMutation[]
+}
+
+model Provider {
+  id        String    @id @default(cuid())
+  name      String
+  baseUrl   String
+  apiKey    String
+  isActive  Boolean   @default(true)
+  services  Service[]
+}
+
+model Service {
+  id           String   @id @default(cuid())
+  providerId   String
+  provider     Provider @relation(fields: [providerId], references: [id])
+  country_code String
+  service_code String
+  name         String
+  price        Int
+  stock        Int      @default(0)
+  is_active    Boolean  @default(true)
+  orders       Order[]
+
+  @@index([country_code, service_code, is_active])
+}
+
+model Deposit {
+  id           String        @id @default(cuid())
+  userId       String
+  user         User          @relation(fields: [userId], references: [id])
+  reference_id String        @unique
+  amount       Int
+  fee          Int
+  total        Int
+  status       DepositStatus @default(pending)
+  qrUrl        String?
+  createdAt    DateTime      @default(now())
+
+  @@index([userId, status])
+}
+
+model Order {
+  id         String      @id @default(cuid())
+  userId     String
+  user       User        @relation(fields: [userId], references: [id])
+  serviceId  String
+  service    Service     @relation(fields: [serviceId], references: [id])
+  phone      String?
+  otp        String?
+  price      Int
+  status     OrderStatus @default(waiting)
+  expires_at DateTime
+  createdAt  DateTime    @default(now())
+
+  @@index([status, expires_at])
+  @@index([userId, status, createdAt])
+}
+
+model BalanceMutation {
+  id        String       @id @default(cuid())
+  userId    String
+  user      User         @relation(fields: [userId], references: [id])
+  type      MutationType
+  amount    Int
+  balanceAfter Int
+  note      String?
+  createdAt DateTime     @default(now())
+
+  @@index([userId, createdAt])
+}
