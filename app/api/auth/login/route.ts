@@ -15,7 +15,7 @@ export async function POST(req: Request) {
     }
 
     const user = await prisma.user.findUnique({ where: { email: email.toLowerCase().trim() } })
-    if (!user || !user.isActive) {
+    if (!user) {
       return NextResponse.json({ error: 'USER_TIDAK_ADA' }, { status: 404 })
     }
 
